@@ -4,8 +4,6 @@
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
-import 'dart:ui';
 
 import 'package:citron_id_card/app/config/app_config.dart';
 import 'package:citron_id_card/app/config/local/shared_prefs.dart';

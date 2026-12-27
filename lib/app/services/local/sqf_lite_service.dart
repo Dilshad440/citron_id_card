@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:citron_id_card/app/core/constants/app_constants.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/offline_cards_model.dart';

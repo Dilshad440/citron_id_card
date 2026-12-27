@@ -1,9 +1,8 @@
-import 'package:citron_id_card/app/config/local/shared_prefs.dart';
 import 'package:citron_id_card/app/core/components/two_line_element.dart';
-import 'package:citron_id_card/app/core/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../modules/school/id_card/model/final _field_model.dart';
 import '../../modules/shared/home/controllers/home_controller.dart';
@@ -78,7 +77,7 @@ class GetFieldElements extends StatelessWidget {
         title: fieldModel.title,
         isRequired: fieldModel.isRequired,
         child: AppDatePickerField(
-          currentDate: DateTime.tryParse(fieldModel.controller.text),
+          currentDate: _parseDate(fieldModel.controller.text),
           hintText: fieldModel.hint,
           controller: fieldModel.controller,
           onDateSelected: (date) {
@@ -90,6 +89,16 @@ class GetFieldElements extends StatelessWidget {
     }
 
     return const Placeholder();
+  }
+
+  // ----------------------------------------------------------
+  // Date Parsing (supports both dd-MM-yyyy display and ISO values)
+  // ----------------------------------------------------------
+
+  DateTime? _parseDate(String? text) {
+    if (text == null || text.isEmpty) return null;
+
+    return DateTime.tryParse(text) ?? DateFormat('dd-MM-yyyy').tryParse(text);
   }
 
   // ----------------------------------------------------------

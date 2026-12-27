@@ -6,7 +6,8 @@ class ApiConstants {
   static const String baseUrl = 'https://iddev.citronsoftwares.com';
   static const String login = '/api/auth/login';
   static const String getSchoolUser = '/api/idrecords/getschoolforuser';
-  static const String schoolIdList = '/api/IDRecords/filter';
+  // static const String schoolIdList = '/api/IDRecords/filter';
+  static const String schoolIdList = '/api/idrecords/list';
   static const String uploadPhoto = '/api/photoupload/upload-base64';
   static const String uploadBulkPhoto = '/api/photoupload/bulk-upload-base64';
   static const String sectionList = '/api/IDRecords/sections';

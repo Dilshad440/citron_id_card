@@ -3,17 +3,12 @@ import 'dart:convert';
 import 'package:citron_id_card/app/config/local/shared_prefs.dart';
 import 'package:citron_id_card/app/core/components/app_buttons.dart';
 import 'package:citron_id_card/app/core/constants/app_constants.dart';
-import 'package:citron_id_card/app/core/utils/common_utils.dart';
 import 'package:citron_id_card/app/core/utils/dialog_utils.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/final%20_field_model.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/get_sessions.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/selected_fields_model.dart';
-import 'package:citron_id_card/app/modules/shared/login/controllers/login_controller.dart';
-import 'package:citron_id_card/app/services/local/sqf_lite_service.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../config/network/dio_client.dart';
 import '../../../../routes/app_routes.dart';
 import '../../../../services/api_service.dart';
 import '../../login/model/login_response.dart';
@@ -183,7 +178,7 @@ class HomeController extends GetxController {
           ),
         );
       }
-    } catch (e, stack) {
+    } catch (e) {
       isLoading.value = false;
       AppSnackBar.show(error: e, type: SnackBarType.error);
     } finally {

@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:citron_id_card/app/config/network/error_handler.dart';
 import 'package:citron_id_card/app/core/theme/app_text_style.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

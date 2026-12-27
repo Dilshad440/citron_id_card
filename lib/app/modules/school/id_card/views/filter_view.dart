@@ -1,15 +1,10 @@
 import 'package:citron_id_card/app/core/components/app_buttons.dart';
-import 'package:citron_id_card/app/core/components/app_date_picker.dart';
 import 'package:citron_id_card/app/core/components/app_dropdown.dart';
-import 'package:citron_id_card/app/core/components/app_textfield.dart';
 import 'package:citron_id_card/app/core/components/background_gradient.dart';
 import 'package:citron_id_card/app/core/components/overlay_loader.dart';
 import 'package:citron_id_card/app/core/components/two_line_element.dart';
 import 'package:citron_id_card/app/core/theme/app_colors.dart';
 import 'package:citron_id_card/app/core/theme/app_text_style.dart';
-import 'package:citron_id_card/app/core/theme/app_theme.dart';
-import 'package:citron_id_card/app/modules/school/id_card/model/final%20_field_model.dart';
-import 'package:citron_id_card/app/modules/school/id_card/model/get_sessions.dart';
 import 'package:citron_id_card/app/modules/shared/home/views/home_view.dart';
 import 'package:citron_id_card/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';

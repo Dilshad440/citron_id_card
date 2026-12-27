@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../controllers/add_id_card_controller.dart';
-
 typedef FieldValidator = String? Function(String? value);
 
 class IdCardFieldModel {

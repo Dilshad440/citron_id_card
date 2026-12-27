@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:citron_id_card/app/config/local/shared_prefs.dart';
 import 'package:citron_id_card/app/core/constants/app_constants.dart';
 import 'package:citron_id_card/app/core/constants/asset_constant.dart';
-import 'package:citron_id_card/app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
@@ -228,7 +227,6 @@ class CommonUtils {
     // final file = File(p.join(tempDir.path, fileName));
     // CommonUtils.hide();
     return File(croppedFile.path);
-    ;
   }
 
   static Future<XFile?> cropImage(String path) async {

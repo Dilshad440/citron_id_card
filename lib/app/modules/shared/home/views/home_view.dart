@@ -8,11 +8,7 @@ import 'package:citron_id_card/app/core/utils/common_utils.dart';
 import 'package:citron_id_card/app/modules/school/id_card/views/filter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../main.dart';
-import '../../../parent/add_id_card/views/enter_admission_number_view.dart';
-import '../../../school/id_card/views/id_card_view.dart';
 import '../controllers/home_controller.dart';
-import '../model/school_user_res.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});

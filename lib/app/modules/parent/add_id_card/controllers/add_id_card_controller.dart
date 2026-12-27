@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:citron_id_card/app/core/utils/dialog_utils.dart';
+import 'package:citron_id_card/app/modules/school/id_card/model/editable_student_model.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/offline_cards_model.dart';
-import 'package:citron_id_card/app/modules/school/id_card/model/student_id_model.dart';
 import 'package:citron_id_card/app/modules/shared/home/controllers/home_controller.dart';
 import 'package:citron_id_card/app/services/api_service.dart';
 import 'package:citron_id_card/app/services/local/sqf_lite_service.dart';
@@ -21,7 +21,7 @@ class AddIdCardController extends GetxController {
   AddIdCardController({required this.service});
 
   List<FieldModel> fields = [];
-  StudentIdModel? student;
+  EditableStudentModel? student;
 
   File? selectedImage;
   String? studentPhoto;
@@ -41,7 +41,10 @@ class AddIdCardController extends GetxController {
 
   @override
   void onInit() {
-    student = Get.arguments;
+    // Only an [EditableStudentModel] opens this screen in edit mode; anything
+    // else (including null) is treated as a new card.
+    final args = Get.arguments;
+    student = args is EditableStudentModel ? args : null;
     studentPhoto = student?.photo;
     selectedBatch = batch.first;
 
@@ -71,7 +74,6 @@ class AddIdCardController extends GetxController {
       DialogUtils.showLoading();
       update([fieldUpdate]);
       await getSession();
-      final studentData = student?.data?.toJson() ?? {};
       final schoolId = schoolUser!.schoolId!;
 
       final result = await service.getSelectedFields(schoolId);
@@ -79,11 +81,16 @@ class AddIdCardController extends GetxController {
       fields.clear();
       dropdownList.clear();
 
+      /// Saved field values of the student being edited (empty when adding).
+      final studentData = student?.data ?? <String, String>{};
+
       for (final field in result.selectedFields ?? []) {
         final fieldName = field.fieldName ?? "";
         final fieldNameLower = fieldName.toLowerCase();
 
         final fieldType = getFieldType(field.fieldType ?? "");
+
+        final fieldValue = studentData[fieldName] ?? "";
 
         if (fieldType == FieldType.list) {
           final dropdownValue = await service.getListValuesByFieldName(
@@ -91,9 +98,14 @@ class AddIdCardController extends GetxController {
             schoolId: schoolId,
           );
 
-          dropdownList[fieldName] = List<dynamic>.from(
-            dropdownValue['values'] ?? [],
-          );
+          final listValues = List<dynamic>.from(dropdownValue['values'] ?? []);
+
+          /// Keep the saved value selectable even if the list changed.
+          if (fieldValue.isNotEmpty && !listValues.contains(fieldValue)) {
+            listValues.insert(0, fieldValue);
+          }
+
+          dropdownList[fieldName] = listValues;
         }
 
         final isTextField = fieldType == FieldType.textField;
@@ -102,7 +114,10 @@ class AddIdCardController extends GetxController {
             ? "Enter $fieldNameLower"
             : "Select $fieldNameLower";
 
-        final text = studentData[fieldName]?.toString() ?? "";
+        /// Dates are stored as yyyy-MM-dd but shown as dd-MM-yyyy.
+        final displayValue = fieldType == FieldType.datePicker
+            ? CommonUtils.formatDateForUI(fieldValue)
+            : fieldValue;
 
         fields.add(
           FieldModel(
@@ -111,10 +126,10 @@ class AddIdCardController extends GetxController {
             enforcementType: field.enforceType ?? false,
             dropdownList: dropdownList,
             isRequired: field.isRequired ?? false,
-            changedValue: (fieldType == FieldType.list && student != null)
-                ? text
+            changedValue: (fieldType == FieldType.list && fieldValue.isNotEmpty)
+                ? fieldValue
                 : null,
-            controller: TextEditingController(text: text),
+            controller: TextEditingController(text: displayValue),
             keyboardType: isTextField ? TextInputType.text : TextInputType.none,
             type: fieldType,
             validator: (value) {
@@ -364,7 +379,7 @@ class AddIdCardController extends GetxController {
   Future<bool> onEdit() async {
     DialogUtils.showLoading();
     try {
-      if (student?.id == null) {
+      if (student == null) {
         throw 'Invalid student ID';
       }
 
@@ -377,7 +392,7 @@ class AddIdCardController extends GetxController {
             ),
         },
       };
-      final response = await service.editIdCard(requestData, student!.id!);
+      final response = await service.editIdCard(requestData, student!.stdId);
 
       if (response.statusCode != 200) {
         throw 'Failed to update ID card';
@@ -387,7 +402,7 @@ class AddIdCardController extends GetxController {
         final photoBase64 = await CommonUtils.fileToBase64(selectedImage!);
         final uploadPhotoRes = await service.uploadPhoto(
           base64: photoBase64,
-          stdId: student!.id!,
+          stdId: student!.stdId,
         );
 
         if (uploadPhotoRes.statusCode != 200) {

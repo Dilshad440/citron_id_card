@@ -26,7 +26,6 @@ lib/
     │   │   ├── app_buttons.dart       # Custom button component with gradient
     │   │   ├── app_dropdown.dart      # Custom dropdown component
     │   │   ├── app_textfield.dart     # Custom text field component
-    │   │   ├── common_appbbar.dart    # Common app bar component
     │   │   └── two_line_element.dart  # Two-line form element wrapper
     │   ├── constant/                  # Application constants
     │   │   ├── app_constant.dart      # App-wide constants
@@ -52,7 +51,6 @@ lib/
     │   │   ├── controllers/
     │   │   │   └── id_card_controller.dart # ID card list management
     │   │   ├── model/
-    │   │   │   └── student_id_model.dart   # Student ID card data model
     │   │   └── views/
     │   │       └── id_card_view.dart
     │   └── add_id_card/                # Add ID Card module
@@ -223,7 +221,6 @@ dart run flutter_native_splash:remove
 **Files**:
 - `id_card_view.dart`: ID card list UI
 - `id_card_controller.dart`: ID card data management
-- `student_id_model.dart`: Student ID card data model
 
 ### 3. Add ID Card Module (`lib/app/modules/add_id_card/`)
 
@@ -437,3 +434,6 @@ abc@123     |
 1234567800
 abc@123
 --------------------------------
+
+9336861589
+HAL@123

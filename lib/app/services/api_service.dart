@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:citron_id_card/app/config/network/api_constants.dart';
 import 'package:citron_id_card/app/modules/school/id_card/model/get_sessions.dart';
-import 'package:citron_id_card/app/modules/school/id_card/model/student_id_model.dart';
 import 'package:dio/dio.dart';
 import 'package:get/utils.dart';
 import '../config/network/dio_client.dart';
@@ -81,18 +80,19 @@ class ApiService {
     }
   }
 
-  Future<List<StudentIdModel>> getSchoolId(Map<String, dynamic> data) async {
+  Future<Map<String, dynamic>> getSchoolId(Map<String, dynamic> data) async {
     try {
+      data.remove('filterjson');
       print("STRICT PAYLOAD: ${jsonEncode(data)}"); // Check this log!
 
-      final response = await client.dio.post(
+      final response = await client.dio.get(
         ApiConstants.schoolIdList,
-        data: data,
+        queryParameters: data,
       );
 
-      final List<dynamic> schoolData = response.data;
-      return schoolData.map((v) => StudentIdModel.fromJson(v)).toList();
-    } on DioException catch (e) {
+      // final List<dynamic> schoolData = response.data;
+      return response.data;
+    } on DioException {
       rethrow;
     }
   }
@@ -104,7 +104,7 @@ class ApiService {
         data: {...request},
       );
       return response;
-    } on DioException catch (e) {
+    } on DioException {
       rethrow;
     }
   }
@@ -115,7 +115,7 @@ class ApiService {
         ApiConstants.editIdCard + id.toString(),
       );
       return response;
-    } on DioException catch (e) {
+    } on DioException {
       rethrow;
     }
   }
